@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "libraries": [
     {
       "name": "libSceDiscMap",
@@ -72,6 +72,14 @@
       "total": 49,
       "implemented": 40,
       "noop": 2
+    },
+    {
+      "name": "libSceAvPlayer",
+      "role": "",
+      "bundled": false,
+      "total": 20,
+      "implemented": 16,
+      "noop": 0
     },
     {
       "name": "libSceAudioOut",
@@ -283,10 +291,10 @@
     }
   ],
   "summary": {
-    "libraries": 35,
+    "libraries": 36,
     "libraries_complete": 5,
-    "functions": 1322,
-    "implemented": 692,
+    "functions": 1342,
+    "implemented": 708,
     "bundled_functions": 2092
   }
 }
