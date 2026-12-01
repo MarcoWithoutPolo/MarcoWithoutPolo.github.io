@@ -59,21 +59,22 @@ window.PROJECTS = [
       { label: "How to contribute", href: "https://github.com/MarcoWithoutPolo/MRKS4/blob/main/CONTRIBUTING.md" },
     ],
     update: {
-      date: "2026-11-30",
-      title: "Bloodborne on screen",
+      date: "2026-12-01",
+      title: "Bloodborne reaches the game",
       body: [
-        "inFAMOUS Second Son is in game: the tutorial area renders at about 20 fps. The GPU is the bottleneck, " +
-          "mostly hundreds of small particle dispatches a frame.",
-        "Bloodborne renders its title screen in full colour and gets through its first-launch settings; it stops at " +
-          "the opening movie, which needs a video player library.",
-        "God of War (2018) boots and starts its GPU work; a few shader instructions are missing in the translator. " +
-          "Its PSN libraries now " +
-          "answer as an offline \"no PSN account\" console.",
+        "Bloodborne now plays its opening movie (a new video player library), takes a character name through the " +
+          "on-screen keyboard, finishes character creation and loads into the game. The HUD is drawn; the world " +
+          "itself is not yet, because about half of its draws use shader instructions the translator does not " +
+          "handle so far.",
+        "Fixed on the way: command buffers that now and then lost words around the opening movie (GPU-side copies " +
+          "of memory landing on what the game had just written), the GPU's constant engine, and the tessellation " +
+          "and geometry shader stage setup (those draws are counted, not drawn, for now).",
+        "inFAMOUS Second Son remains in game at about 20 fps; God of War (2018) boots and starts its GPU work.",
       ],
       next: [
-        "Bloodborne: the video player library for its opening movie",
-        "inFAMOUS: the dash glitch and the remaining shadow differences",
-        "inFAMOUS performance: the GPU-heavy particle dispatches",
+        "Bloodborne: the remaining shader translation gaps, so the world renders",
+        "Bloodborne: tessellation and geometry shaders",
+        "inFAMOUS: the dash glitch and performance",
       ],
     },
     pipeline: [
@@ -86,8 +87,8 @@ window.PROJECTS = [
     games: [
       { title: "inFAMOUS Second Son", stage: 2, point: "In game (tutorial area), rendered", fps: "~20 fps",
         open: ["A glitch while dashing", "Shadows differ from real footage in places", "Performance"] },
-      { title: "Bloodborne", stage: 1, point: "Title screen and first-launch settings, rendered", fps: "30 fps loop",
-        open: ["Opening movie (video player library)"] },
+      { title: "Bloodborne", stage: 2, point: "Movie, character creation and into the game; HUD drawn", fps: "~10 fps in game",
+        open: ["World not drawn yet (shader translation gaps)", "Tessellation and geometry shaders", "Character preview model"] },
       { title: "God of War (2018)", stage: 0, point: "Boots, starts its GPU work", fps: "—",
         open: ["Missing GCN shader instructions", "One unnamed library function"] },
     ],
