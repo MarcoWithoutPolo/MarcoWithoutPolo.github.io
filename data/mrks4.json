@@ -130,6 +130,14 @@
       "noop": 0
     },
     {
+      "name": "libSceImeDialog",
+      "role": "",
+      "bundled": false,
+      "total": 8,
+      "implemented": 5,
+      "noop": 0
+    },
+    {
       "name": "libSceNetCtl",
       "role": "Network state (offline)",
       "bundled": false,
@@ -226,20 +234,20 @@
       "noop": 0
     },
     {
+      "name": "libSceGnmDriver",
+      "role": "GPU command buffers and shaders",
+      "bundled": false,
+      "total": 98,
+      "implemented": 38,
+      "noop": 2
+    },
+    {
       "name": "libSceHttp",
       "role": "HTTP client (offline)",
       "bundled": false,
       "total": 83,
       "implemented": 30,
       "noop": 0
-    },
-    {
-      "name": "libSceGnmDriver",
-      "role": "GPU command buffers and shaders",
-      "bundled": false,
-      "total": 98,
-      "implemented": 34,
-      "noop": 2
     },
     {
       "name": "libSceRtc",
@@ -291,10 +299,10 @@
     }
   ],
   "summary": {
-    "libraries": 36,
+    "libraries": 37,
     "libraries_complete": 5,
-    "functions": 1342,
-    "implemented": 708,
+    "functions": 1350,
+    "implemented": 717,
     "bundled_functions": 2092
   }
 }
