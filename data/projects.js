@@ -60,8 +60,11 @@ window.PROJECTS = [
     ],
     update: {
       date: "2026-12-02",
-      title: "Bloodborne's world renders, at about 16 fps",
+      title: "Bloodborne is playable: you can walk around Iosefka's clinic",
       body: [
+        "Later the same day: tessellation works, so the clinic's floors, walls and furniture are drawn, " +
+          "and the Hunter can be walked around the room with the controller at about 16 to 18 frames per second. " +
+          "The game's own tessellation shaders run unchanged on Vulkan's tessellator.",
         "Bloodborne now draws its world: the opening cutscene and the clinic you wake up in, with the Hunter, the " +
           "HUD and the sky. The black screen came from a shader-translation detail: one way shaders read their " +
           "constants counts 4-byte words, not bytes, so every post-processing pass scaled the picture towards zero.",
@@ -73,8 +76,8 @@ window.PROJECTS = [
         "inFAMOUS Second Son remains in game at about 20 fps; God of War (2018) boots and starts its GPU work.",
       ],
       next: [
-        "Bloodborne: tessellation, which draws the clinic's floors and walls",
-        "Bloodborne: lighting on characters' faces, then moving around and playing",
+        "Bloodborne: geometry shaders (the last missing floor pieces)",
+        "Bloodborne: lighting on characters' faces, then further into the game",
         "inFAMOUS: the dash glitch and performance",
       ],
     },
@@ -88,8 +91,8 @@ window.PROJECTS = [
     games: [
       { title: "inFAMOUS Second Son", stage: 2, point: "In game (tutorial area), rendered", fps: "~20 fps",
         open: ["A glitch while dashing", "Shadows differ from real footage in places", "Performance"] },
-      { title: "Bloodborne", stage: 2, point: "In game: the clinic, the Hunter and the HUD rendered", fps: "~16 fps in game",
-        open: ["Tessellated floors and walls not drawn yet", "Characters' faces too dark", "Geometry shaders"] },
+      { title: "Bloodborne", stage: 3, point: "Playable in the first area: walk around Iosefka's clinic", fps: "~16-18 fps",
+        open: ["Geometry shaders (some floor pieces missing)", "Characters' faces too dark", "Performance"] },
       { title: "God of War (2018)", stage: 0, point: "Boots, starts its GPU work", fps: "—",
         open: ["Missing GCN shader instructions", "One unnamed library function"] },
     ],
