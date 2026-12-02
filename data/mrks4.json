@@ -1,9 +1,17 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-02",
   "libraries": [
     {
       "name": "libSceDiscMap",
       "role": "Disc layout",
+      "bundled": false,
+      "total": 2,
+      "implemented": 2,
+      "noop": 0
+    },
+    {
+      "name": "libSceLibcInternal",
+      "role": "Internal C runtime helpers",
       "bundled": false,
       "total": 2,
       "implemented": 2,
@@ -154,14 +162,6 @@
       "noop": 0
     },
     {
-      "name": "libSceSaveData",
-      "role": "Save data",
-      "bundled": false,
-      "total": 18,
-      "implemented": 10,
-      "noop": 0
-    },
-    {
       "name": "libSceCommonDialog",
       "role": "Dialog framework",
       "bundled": false,
@@ -170,19 +170,19 @@
       "noop": 0
     },
     {
-      "name": "libSceLibcInternal",
-      "role": "Internal C runtime helpers",
+      "name": "libSceSaveData",
+      "role": "Save data",
       "bundled": false,
-      "total": 2,
-      "implemented": 1,
+      "total": 21,
+      "implemented": 10,
       "noop": 0
     },
     {
       "name": "libSceSystemService",
       "role": "System settings and events",
       "bundled": false,
-      "total": 13,
-      "implemented": 6,
+      "total": 15,
+      "implemented": 7,
       "noop": 0
     },
     {
@@ -205,9 +205,9 @@
       "name": "libkernel",
       "role": "Kernel: threads, memory, files, clocks, events",
       "bundled": false,
-      "total": 464,
-      "implemented": 192,
-      "noop": 2
+      "total": 472,
+      "implemented": 204,
+      "noop": 3
     },
     {
       "name": "libSceFiber",
@@ -226,20 +226,28 @@
       "noop": 0
     },
     {
-      "name": "libSceVideoOut",
-      "role": "Display, flips and vblank",
+      "name": "libSceSaveDataDialog",
+      "role": "",
       "bundled": false,
-      "total": 36,
-      "implemented": 14,
+      "total": 10,
+      "implemented": 4,
       "noop": 0
     },
     {
       "name": "libSceGnmDriver",
       "role": "GPU command buffers and shaders",
       "bundled": false,
-      "total": 98,
-      "implemented": 38,
+      "total": 102,
+      "implemented": 40,
       "noop": 2
+    },
+    {
+      "name": "libSceVideoOut",
+      "role": "Display, flips and vblank",
+      "bundled": false,
+      "total": 36,
+      "implemented": 14,
+      "noop": 0
     },
     {
       "name": "libSceHttp",
@@ -250,27 +258,19 @@
       "noop": 0
     },
     {
+      "name": "libSceNet",
+      "role": "Sockets and networking",
+      "bundled": false,
+      "total": 64,
+      "implemented": 23,
+      "noop": 0
+    },
+    {
       "name": "libSceRtc",
       "role": "Real-time clock and dates",
       "bundled": false,
       "total": 37,
       "implemented": 12,
-      "noop": 0
-    },
-    {
-      "name": "libSceAppContentUtil",
-      "role": "App content and DLC",
-      "bundled": false,
-      "total": 17,
-      "implemented": 3,
-      "noop": 0
-    },
-    {
-      "name": "libSceNet",
-      "role": "Sockets and networking",
-      "bundled": false,
-      "total": 64,
-      "implemented": 10,
       "noop": 0
     },
     {
@@ -290,6 +290,14 @@
       "noop": 0
     },
     {
+      "name": "libSceAppContentUtil",
+      "role": "App content and DLC",
+      "bundled": false,
+      "total": 33,
+      "implemented": 3,
+      "noop": 0
+    },
+    {
       "name": "libc",
       "role": "C runtime (games ship their own copy)",
       "bundled": true,
@@ -299,10 +307,10 @@
     }
   ],
   "summary": {
-    "libraries": 37,
-    "libraries_complete": 5,
-    "functions": 1350,
-    "implemented": 717,
+    "libraries": 38,
+    "libraries_complete": 6,
+    "functions": 1393,
+    "implemented": 750,
     "bundled_functions": 2092
   }
 }
