@@ -59,26 +59,31 @@ window.PROJECTS = [
       { label: "How to contribute", href: "https://github.com/MarcoWithoutPolo/MRKS4/blob/main/CONTRIBUTING.md" },
     ],
     update: {
-      date: "2026-12-02",
-      title: "Bloodborne is playable: you can walk around Iosefka's clinic",
+      date: "2026-12-19",
+      title: "Bloodborne at its full 30 frames per second, and its rooms are drawn every time",
       body: [
-        "Later the same day: tessellation works, so the clinic's floors, walls and furniture are drawn, " +
-          "and the Hunter can be walked around the room with the controller at about 16 to 18 frames per second. " +
-          "The game's own tessellation shaders run unchanged on Vulkan's tessellator.",
-        "Bloodborne now draws its world: the opening cutscene and the clinic you wake up in, with the Hunter, the " +
-          "HUD and the sky. The black screen came from a shader-translation detail: one way shaders read their " +
-          "constants counts 4-byte words, not bytes, so every post-processing pass scaled the picture towards zero.",
-        "It also runs about five times faster (3 to 16 frames per second in game): the game clears its render " +
-          "targets with a small compute shader, which we now recognise and turn into a plain memory fill. " +
-          "Copy shaders are handled the same way, and point-light shadow cubes are assembled face by face.",
-        "New tool: a frame can be captured once and replayed offline in seconds, pixel for pixel, which made " +
-          "this round of fixes much faster to find.",
-        "inFAMOUS Second Son remains in game at about 20 fps; God of War (2018) boots and starts its GPU work.",
+        "Bloodborne's first area now runs at the game's own limit of 30 frames per second (it was 16 to 18). " +
+          "Most of the lost time was not drawing: hundreds of tiny end-of-work markers a frame were each sent " +
+          "to system memory on their own, and render targets were cleared and copied through system memory. " +
+          "Geometry shaders are in as well, so the last missing floor pieces are drawn.",
+        "A fault that took a week to find is fixed: in three runs out of four, the first room came up without " +
+          "its walls and floor, with the town outside showing through. The game uploads the positions of its " +
+          "map pieces with one GPU copy job whose destination spans all of its GPU memory; we handed the GPU " +
+          "that memory in several separate pieces, so every write that landed in a later piece was silently " +
+          "lost. Which pieces lost their data depended on where the game had put them that run. The memory is " +
+          "now handed over as one piece, and a write that still falls outside is counted and reported. " +
+          "Nine runs out of nine draw the room.",
+        "With that, the Hunter can leave the first room: through the door, down the stairs and into the " +
+          "clinic's hall, at 29 to 30 frames per second.",
+        "New tools from the hunt: a count of every system call a game makes and what it returned, a report of " +
+          "which threads are blocked on what, and a per-draw list that lets two captured frames be compared " +
+          "mesh by mesh.",
+        "inFAMOUS Second Son and God of War (2018) are unchanged and have not been measured again since.",
       ],
       next: [
-        "Bloodborne: geometry shaders (the last missing floor pieces)",
-        "Bloodborne: lighting on characters' faces, then further into the game",
-        "inFAMOUS: the dash glitch and performance",
+        "Bloodborne: further into the game (the first enemy, the streets outside)",
+        "Bloodborne: lighting on characters' faces",
+        "inFAMOUS: measure again, the dash glitch",
       ],
     },
     pipeline: [
@@ -91,8 +96,8 @@ window.PROJECTS = [
     games: [
       { title: "inFAMOUS Second Son", stage: 2, point: "In game (tutorial area), rendered", fps: "~20 fps",
         open: ["A glitch while dashing", "Shadows differ from real footage in places", "Performance"] },
-      { title: "Bloodborne", stage: 3, point: "Playable in the first area: walk around Iosefka's clinic", fps: "~16-18 fps",
-        open: ["Geometry shaders (some floor pieces missing)", "Characters' faces too dark", "Performance"] },
+      { title: "Bloodborne", stage: 3, point: "Playable in the first area: through Iosefka's clinic, rooms drawn every run", fps: "~30 fps (the game's limit)",
+        open: ["Not tested beyond the clinic yet", "Characters' faces too dark"] },
       { title: "God of War (2018)", stage: 0, point: "Boots, starts its GPU work", fps: "—",
         open: ["Missing GCN shader instructions", "One unnamed library function"] },
     ],

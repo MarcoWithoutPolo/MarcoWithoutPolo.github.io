@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02",
+  "generated": "2026-12-19",
   "libraries": [
     {
       "name": "libSceDiscMap",
@@ -15,6 +15,14 @@
       "bundled": false,
       "total": 2,
       "implemented": 2,
+      "noop": 0
+    },
+    {
+      "name": "libSceMsgDialog",
+      "role": "System message dialogs",
+      "bundled": false,
+      "total": 10,
+      "implemented": 10,
       "noop": 0
     },
     {
@@ -42,6 +50,14 @@
       "noop": 0
     },
     {
+      "name": "libSceSaveDataDialog",
+      "role": "",
+      "bundled": false,
+      "total": 10,
+      "implemented": 10,
+      "noop": 0
+    },
+    {
       "name": "libSceVideodec",
       "role": "Video decoding",
       "bundled": false,
@@ -62,6 +78,14 @@
       "role": "Streaming install chunks",
       "bundled": false,
       "total": 15,
+      "implemented": 14,
+      "noop": 0
+    },
+    {
+      "name": "libSceAjm",
+      "role": "Audio decoding jobs (ATRAC9)",
+      "bundled": false,
+      "total": 16,
       "implemented": 14,
       "noop": 0
     },
@@ -95,14 +119,6 @@
       "bundled": false,
       "total": 9,
       "implemented": 7,
-      "noop": 0
-    },
-    {
-      "name": "libSceAjm",
-      "role": "Audio decoding jobs (ATRAC9)",
-      "bundled": false,
-      "total": 16,
-      "implemented": 12,
       "noop": 0
     },
     {
@@ -186,6 +202,14 @@
       "noop": 0
     },
     {
+      "name": "libkernel",
+      "role": "Kernel: threads, memory, files, clocks, events",
+      "bundled": false,
+      "total": 472,
+      "implemented": 212,
+      "noop": 4
+    },
+    {
       "name": "libSceNpCommerce",
       "role": "PSN store (offline)",
       "bundled": false,
@@ -202,35 +226,11 @@
       "noop": 0
     },
     {
-      "name": "libkernel",
-      "role": "Kernel: threads, memory, files, clocks, events",
-      "bundled": false,
-      "total": 472,
-      "implemented": 204,
-      "noop": 3
-    },
-    {
       "name": "libSceFiber",
       "role": "Fibers (cooperative threads)",
       "bundled": false,
       "total": 15,
       "implemented": 6,
-      "noop": 0
-    },
-    {
-      "name": "libSceMsgDialog",
-      "role": "System message dialogs",
-      "bundled": false,
-      "total": 10,
-      "implemented": 4,
-      "noop": 0
-    },
-    {
-      "name": "libSceSaveDataDialog",
-      "role": "",
-      "bundled": false,
-      "total": 10,
-      "implemented": 4,
       "noop": 0
     },
     {
@@ -308,9 +308,9 @@
   ],
   "summary": {
     "libraries": 38,
-    "libraries_complete": 6,
+    "libraries_complete": 8,
     "functions": 1393,
-    "implemented": 750,
+    "implemented": 772,
     "bundled_functions": 2092
   }
 }
