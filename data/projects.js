@@ -22,68 +22,34 @@ window.PROJECTS = [
       { k: "Kanban benchmark", v: "12/12", sub: "hidden checks, 11 min" },
     ],
     update: {
-      date: "2026-11-14",
-      title: "1.0 is out",
+      date: "2027-01-01",
+      title: "Bloodborne plays solidly in its first areas: props no longer pop in and out",
       body: [
-        "Plenum 1.0 shipped, followed the same day by 1.0.1 (Windows process clean-up, previews and tests " +
-          "that get the project's packages, a Report a problem flow).",
-        "The default team (Claude plans and reviews, Codex builds) now comes from measured runs of six " +
-          "candidate teams, not from a guess.",
+        "Bloodborne was played by hand through the clinic, past the first enemy and around the Hunter's " +
+          "Dream, at 29 to 30 frames per second. Four faults that showed up in those sessions are fixed.",
+        "Props appeared for a moment and vanished, and the tall pillars around the Hunter's Dream were " +
+          "missing. The game asks the GPU how many pixels of a box around an object are visible and hides " +
+          "the object when the answer is zero. We counted correctly, but the count never arrived in the " +
+          "game's memory: it was written to the same bytes as the block's fill with no order between the " +
+          "two writes, and the fill won. Every object the game tested was hidden two frames after it came " +
+          "into range. In a walk through the Hunter's Dream, all 24,858 non-zero counts read as zero " +
+          "before the fix and none after.",
+        "Textures and props came and went, and an enemy turned black for a second. The game reuses a " +
+          "frame's memory after at most a tenth of a second, and our GPU queue could run further behind " +
+          "than that. Submitting a frame now waits while the queue is far behind, so the game sees a slow " +
+          "GPU instead of one that draws from memory it has already rewritten. End-of-work markers that " +
+          "would land in memory the game has since reused are left out.",
+        "Props that were missing until the camera came close are drawn: sixteen vertex shaders that " +
+          "write clip distances are now translated.",
+        "A new tool found the first of these: a per-draw trace cheap enough to leave on while playing, " +
+          "which also shows each visibility count next to what the game's memory held.",
+        "inFAMOUS Second Son was run again and is unchanged at about 19 frames per second. God of War " +
+          "(2018) is unchanged and has not been run again.",
       ],
       next: [
-        "Code-signed installers for Windows and macOS",
-        "Hands-on testing of the macOS and Linux builds",
-      ],
-    },
-    modes: [
-      { name: "Projects", text: "An autonomous plan, build, test and review loop that can run for hours and paces itself against each plan's usage limits." },
-      { name: "Council", text: "One question to every AI at once, then a merged answer with citations and the points where they disagree." },
-      { name: "Chat", text: "Talk to any of them, with the model and reasoning effort picked per conversation." },
-    ],
-    agents: ["Claude Code", "Codex", "Antigravity", "Copilot", "Cursor", "Grok Build", "Local models"],
-    stack: ["TypeScript", "Electron", "React", "AGPL-3.0"],
-  },
-  {
-    id: "mrks4",
-    name: "MRKS4",
-    kind: "Game preservation",
-    state: { label: "In development", tone: "work" },
-    tagline: "PS4 games, relinked to run natively on PC. Not an emulator.",
-    overview:
-      "A clean-room, ahead-of-time relinker. It takes the executable of a game you own and dumped from your own " +
-      "console, rewrites the parts that only make sense on a PS4 and links it against our own re-implementations " +
-      "of the system libraries. The game's x86-64 code runs directly on your CPU; GPU shaders are translated to " +
-      "Vulkan the first time a game uses them.",
-    links: [
-      { label: "Repository", href: "https://github.com/MarcoWithoutPolo/MRKS4", primary: true },
-      { label: "How to contribute", href: "https://github.com/MarcoWithoutPolo/MRKS4/blob/main/CONTRIBUTING.md" },
-    ],
-    update: {
-      date: "2026-12-19",
-      title: "Bloodborne at its full 30 frames per second, and its rooms are drawn every time",
-      body: [
-        "Bloodborne's first area now runs at the game's own limit of 30 frames per second (it was 16 to 18). " +
-          "Most of the lost time was not drawing: hundreds of tiny end-of-work markers a frame were each sent " +
-          "to system memory on their own, and render targets were cleared and copied through system memory. " +
-          "Geometry shaders are in as well, so the last missing floor pieces are drawn.",
-        "A fault that took a week to find is fixed: in three runs out of four, the first room came up without " +
-          "its walls and floor, with the town outside showing through. The game uploads the positions of its " +
-          "map pieces with one GPU copy job whose destination spans all of its GPU memory; we handed the GPU " +
-          "that memory in several separate pieces, so every write that landed in a later piece was silently " +
-          "lost. Which pieces lost their data depended on where the game had put them that run. The memory is " +
-          "now handed over as one piece, and a write that still falls outside is counted and reported. " +
-          "Nine runs out of nine draw the room.",
-        "With that, the Hunter can leave the first room: through the door, down the stairs and into the " +
-          "clinic's hall, at 29 to 30 frames per second.",
-        "New tools from the hunt: a count of every system call a game makes and what it returned, a report of " +
-          "which threads are blocked on what, and a per-draw list that lets two captured frames be compared " +
-          "mesh by mesh.",
-        "inFAMOUS Second Son and God of War (2018) are unchanged and have not been measured again since.",
-      ],
-      next: [
-        "Bloodborne: further into the game (the first enemy, the streets outside)",
-        "Bloodborne: lighting on characters' faces",
-        "inFAMOUS: measure again, the dash glitch",
+        "Bloodborne: frame-time dips and first-time shader stutter",
+        "Bloodborne: one compute shader that is not translated yet, further into Yharnam",
+        "inFAMOUS: performance, the dash glitch",
       ],
     },
     pipeline: [
@@ -94,10 +60,10 @@ window.PROJECTS = [
     ],
     // stage: 0 boots, 1 renders, 2 in game, 3 playable
     games: [
-      { title: "inFAMOUS Second Son", stage: 2, point: "In game (tutorial area), rendered", fps: "~20 fps",
+      { title: "inFAMOUS Second Son", stage: 2, point: "In game (tutorial area), rendered", fps: "~19 fps",
         open: ["A glitch while dashing", "Shadows differ from real footage in places", "Performance"] },
-      { title: "Bloodborne", stage: 3, point: "Playable in the first area: through Iosefka's clinic, rooms drawn every run", fps: "~30 fps (the game's limit)",
-        open: ["Not tested beyond the clinic yet", "Characters' faces too dark"] },
+      { title: "Bloodborne", stage: 3, point: "Playable in the first areas: the clinic, the first enemy, the Hunter's Dream", fps: "~30 fps (the game's limit)",
+        open: ["Not tested beyond the first streets yet", "Short frame-time dips, stutter the first time a shader is used", "One compute shader not translated", "Characters' faces too dark"] },
       { title: "God of War (2018)", stage: 0, point: "Boots, starts its GPU work", fps: "—",
         open: ["Missing GCN shader instructions", "One unnamed library function"] },
     ],
