@@ -41,14 +41,21 @@ window.PROJECTS = [
           "would land in memory the game has since reused are left out.",
         "Props that were missing until the camera came close are drawn: sixteen vertex shaders that " +
           "write clip distances are now translated.",
+        "Frames now arrive evenly. Bloodborne makes a frame in a little under two screen refreshes and " +
+          "does not ask for a 30 Hz flip rate, so about one frame in four stayed up for one or three " +
+          "refreshes, the uneven pacing the game is known for on the console. A title running near 30 " +
+          "frames per second is now held to every second refresh: about 145 frames in 150 stay for exactly " +
+          "two, at the same frame rate. Faster and slower titles are left alone.",
+        "Every shader in these areas is now translated, and the small shadow cubes of point lights are " +
+          "assembled (they were replaced by a stand-in).",
         "A new tool found the first of these: a per-draw trace cheap enough to leave on while playing, " +
           "which also shows each visibility count next to what the game's memory held.",
         "inFAMOUS Second Son was run again and is unchanged at about 19 frames per second. God of War " +
           "(2018) is unchanged and has not been run again.",
       ],
       next: [
-        "Bloodborne: frame-time dips and first-time shader stutter",
-        "Bloodborne: one compute shader that is not translated yet, further into Yharnam",
+        "Bloodborne: further into Yharnam",
+        "Bloodborne: short hitches while the game streams map pieces from disk",
         "inFAMOUS: performance, the dash glitch",
       ],
     },
@@ -63,7 +70,7 @@ window.PROJECTS = [
       { title: "inFAMOUS Second Son", stage: 2, point: "In game (tutorial area), rendered", fps: "~19 fps",
         open: ["A glitch while dashing", "Shadows differ from real footage in places", "Performance"] },
       { title: "Bloodborne", stage: 3, point: "Playable in the first areas: the clinic, the first enemy, the Hunter's Dream", fps: "~30 fps (the game's limit)",
-        open: ["Not tested beyond the first streets yet", "Short frame-time dips, stutter the first time a shader is used", "One compute shader not translated", "Characters' faces too dark"] },
+        open: ["Not tested beyond the first streets yet", "Short hitches while map pieces stream in", "Characters' faces too dark"] },
       { title: "God of War (2018)", stage: 0, point: "Boots, starts its GPU work", fps: "—",
         open: ["Missing GCN shader instructions", "One unnamed library function"] },
     ],
