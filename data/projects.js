@@ -50,13 +50,15 @@ window.PROJECTS = [
           "assembled (they were replaced by a stand-in).",
         "A new tool found the first of these: a per-draw trace cheap enough to leave on while playing, " +
           "which also shows each visibility count next to what the game's memory held.",
-        "inFAMOUS Second Son was run again and is unchanged at about 19 frames per second. God of War " +
-          "(2018) is unchanged and has not been run again.",
+        "inFAMOUS Second Son is back near 30 frames per second (about 29 at the docks, from 18). A " +
+          "change made in December for Bloodborne had halved it: GPU-written memory was no longer kept " +
+          "in video memory. That is on again, with three repairs for buffers a game declares far " +
+          "larger than it reads. God of War (2018) is unchanged and has not been run again.",
       ],
       next: [
         "Bloodborne: further into Yharnam",
         "Bloodborne: short hitches while the game streams map pieces from disk",
-        "inFAMOUS: performance, the dash glitch",
+        "inFAMOUS: the dash glitch (a black shape when the dash starts), the last third of its speed",
       ],
     },
     pipeline: [
@@ -67,7 +69,7 @@ window.PROJECTS = [
     ],
     // stage: 0 boots, 1 renders, 2 in game, 3 playable
     games: [
-      { title: "inFAMOUS Second Son", stage: 2, point: "In game (tutorial area), rendered", fps: "~19 fps",
+      { title: "inFAMOUS Second Son", stage: 2, point: "In game (tutorial area), rendered", fps: "~29 fps",
         open: ["A glitch while dashing", "Shadows differ from real footage in places", "Performance"] },
       { title: "Bloodborne", stage: 3, point: "Playable in the first areas: the clinic, the first enemy, the Hunter's Dream", fps: "~30 fps (the game's limit)",
         open: ["Not tested beyond the first streets yet", "Short hitches while map pieces stream in", "Characters' faces too dark"] },
