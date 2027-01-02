@@ -8,27 +8,29 @@ window.PROJECTS = [
     state: { label: "Released", tone: "good" },
     tagline: "Your AI coding subscriptions, working as one team.",
     overview:
-      "A desktop app that turns the AI coding CLIs you already use into one team. Give it a goal and a folder: " +
-      "it splits the goal into tasks, one AI builds each task in its own git worktree, your tests run, and a " +
-      "different AI reviews the diff. Nothing reaches your branch until you approve it.",
+      "A desktop app that turns the AI coding CLIs you already use into one team. Say what you want done in a " +
+      "folder: one AI works on its own branch and your tests run after every turn. When it runs out of usage, the " +
+      "next one carries on from where it stopped. Nothing reaches your branch until you apply it.",
     links: [
       { label: "Repository", href: "https://github.com/MarcoWithoutPolo/plenum" },
-      { label: "Download 1.0.1", href: "https://github.com/MarcoWithoutPolo/plenum/releases/latest", primary: true },
+      { label: "Download 1.5.0", href: "https://github.com/MarcoWithoutPolo/plenum/releases/latest", primary: true },
     ],
     facts: [
-      { k: "Latest release", v: "1.0.1", sub: "14 Nov 2026" },
+      { k: "Latest release", v: "1.5.0", sub: "1 Dec 2026" },
       { k: "AIs it drives", v: "7", sub: "CLIs you sign in to yourself" },
       { k: "Platforms", v: "3", sub: "Windows · macOS · Linux" },
       { k: "Kanban benchmark", v: "12/12", sub: "hidden checks, 11 min" },
     ],
     update: {
-      date: "2026-11-14",
-      title: "1.0 is out",
+      date: "2026-12-01",
+      title: "1.5 Relay: when one AI runs out, the next carries on",
       body: [
-        "Plenum 1.0 shipped, followed the same day by 1.0.1 (Windows process clean-up, previews and tests " +
-          "that get the project's packages, a Report a problem flow).",
-        "The default team (Claude plans and reviews, Codex builds) now comes from measured runs of six " +
-          "candidate teams, not from a guess.",
+        "A relay is a conversation in a folder. The AI you picked works on its own branch. If it hits its usage " +
+          "limit halfway, the next one in your order continues with the same files and a brief of everything so far.",
+        "When the work is done, an AI from another company checks the whole change and leaves notes: must fix, " +
+          "should fix, small. You choose which ones to send back. Any step can be rewound.",
+        "Versions 1.1 to 1.4 made it simpler to start (a folder, a goal, Start), fitted checks to the screens a " +
+          "web project is made for, added attachments and Ctrl+K search, and brought reports with time estimates.",
       ],
       next: [
         "Code-signed installers for Windows and macOS",
@@ -36,9 +38,10 @@ window.PROJECTS = [
       ],
     },
     modes: [
-      { name: "Projects", text: "An autonomous plan, build, test and review loop that can run for hours and paces itself against each plan's usage limits." },
-      { name: "Council", text: "One question to every AI at once, then a merged answer with citations and the points where they disagree." },
-      { name: "Chat", text: "Talk to any of them, with the model and reasoning effort picked per conversation." },
+      { name: "Relay", text: "One conversation, any number of AIs. The next one takes over when a limit hits." },
+      { name: "Lanes", text: "For big goals: a planner splits the work, tasks build in parallel, and a different AI reviews." },
+      { name: "Council", text: "One question to every AI at once, then a merged answer that shows where they disagree." },
+      { name: "Chat", text: "Talk to any of them, and switch models mid-conversation." },
     ],
     agents: ["Claude Code", "Codex", "Antigravity", "Copilot", "Cursor", "Grok Build", "Local models"],
     stack: ["TypeScript", "Electron", "React", "AGPL-3.0"],

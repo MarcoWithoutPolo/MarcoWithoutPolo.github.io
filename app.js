@@ -92,7 +92,7 @@
         </div>
       </section>
       <section>
-        <h2>Three ways to work</h2>
+        <h2>Ways to work</h2>
         <div class="modes">${p.modes.map((m) => `<div class="card mode"><h3>${esc(m.name)}</h3><p>${esc(m.text)}</p></div>`).join("")}</div>
       </section>
       <section>

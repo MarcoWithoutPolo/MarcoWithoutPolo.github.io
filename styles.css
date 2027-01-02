@@ -184,11 +184,12 @@ h2 .h2-note { font: 400 14px/1.4 var(--sans); color: var(--muted); letter-spacin
 .fact-s { font-size: 13px; color: var(--muted); }
 
 /* plenum: modes and agents */
-.modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
 .mode h3 { margin: 0 0 .4rem; font: 600 1.05rem/1.3 var(--display); color: var(--text); }
 .mode h3::before { content: ""; display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; margin-right: .55rem; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
 .mode:nth-child(2) h3::before { background: var(--accent2); box-shadow: 0 0 14px var(--accent2); }
 .mode:nth-child(3) h3::before { background: var(--good); box-shadow: 0 0 14px var(--good); }
+.mode:nth-child(4) h3::before { background: var(--work); box-shadow: 0 0 14px var(--work); }
 .mode p { margin: 0; color: var(--muted); font-size: 15px; }
 .agents { display: flex; flex-wrap: wrap; gap: .5rem; }
 .agent { padding: .55rem .9rem; border-radius: 999px; background: var(--raised); border: 1px solid var(--line); font-size: 14px; }
