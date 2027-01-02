@@ -22,6 +22,43 @@ window.PROJECTS = [
       { k: "Kanban benchmark", v: "12/12", sub: "hidden checks, 11 min" },
     ],
     update: {
+      date: "2026-11-14",
+      title: "1.0 is out",
+      body: [
+        "Plenum 1.0 shipped, followed the same day by 1.0.1 (Windows process clean-up, previews and tests " +
+          "that get the project's packages, a Report a problem flow).",
+        "The default team (Claude plans and reviews, Codex builds) now comes from measured runs of six " +
+          "candidate teams, not from a guess.",
+      ],
+      next: [
+        "Code-signed installers for Windows and macOS",
+        "Hands-on testing of the macOS and Linux builds",
+      ],
+    },
+    modes: [
+      { name: "Projects", text: "An autonomous plan, build, test and review loop that can run for hours and paces itself against each plan's usage limits." },
+      { name: "Council", text: "One question to every AI at once, then a merged answer with citations and the points where they disagree." },
+      { name: "Chat", text: "Talk to any of them, with the model and reasoning effort picked per conversation." },
+    ],
+    agents: ["Claude Code", "Codex", "Antigravity", "Copilot", "Cursor", "Grok Build", "Local models"],
+    stack: ["TypeScript", "Electron", "React", "AGPL-3.0"],
+  },
+  {
+    id: "mrks4",
+    name: "MRKS4",
+    kind: "Game preservation",
+    state: { label: "In development", tone: "work" },
+    tagline: "PS4 games, relinked to run natively on PC. Not an emulator.",
+    overview:
+      "A clean-room, ahead-of-time relinker. It takes the executable of a game you own and dumped from your own " +
+      "console, rewrites the parts that only make sense on a PS4 and links it against our own re-implementations " +
+      "of the system libraries. The game's x86-64 code runs directly on your CPU; GPU shaders are translated to " +
+      "Vulkan the first time a game uses them.",
+    links: [
+      { label: "Repository", href: "https://github.com/MarcoWithoutPolo/MRKS4", primary: true },
+      { label: "How to contribute", href: "https://github.com/MarcoWithoutPolo/MRKS4/blob/main/CONTRIBUTING.md" },
+    ],
+    update: {
       date: "2027-01-01",
       title: "Bloodborne plays solidly in its first areas: props no longer pop in and out",
       body: [
